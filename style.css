@@ -1,0 +1,23 @@
+.UI {
+  background-color: aqua;
+  position: absolute;
+  backdrop-filter: blur(20px);
+  text-align: center;
+  display: none;
+  align-items: center;
+  place-items: center;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 100px;
+  margin: 10px;
+  height: 50%;
+  width: 50%;
+  border: 5px solid black;
+  z-index: 100;
+}
+.active {
+  display: flex;
+}
+body {
+  background-color: green;
+}

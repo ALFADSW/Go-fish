@@ -1,12 +1,23 @@
+//Declaring variables
 let players = [];
 let deck = [];
 let books = [];
-
+let playerNum = 0;
+//Function to receive data from the HTML
+function receiveData() {
+  playerNum = document.getElementById("playerCount").value;
+  console.log(playerNum);
+  document.getElementById("choosePlayers").style.display = "none";
+  startGame(playerNum);
+}
 //Starting the new game
 function startGame(numPlayers) {
   //Assigning all players
+  players = [];
   for (let i = 0; i < numPlayers; i++) {
     players.push({ name: players.length, stand: false, books: 0, cards: [] });
+    document.getElementById("mainBoard").innerHTML +=
+      `<div class="player" id="player${i}">Player ${i + 1}</div>`;
   }
   // Updating the deck
   deck = [
@@ -75,6 +86,7 @@ function startGame(numPlayers) {
   });
   console.log(players);
 }
+
 // Drawing card
 function drawCard(player) {
   if (deck.length != 0) {
@@ -108,5 +120,5 @@ function game(playerNum) {
   }
 }
 
-console.log(goFish(players[0], "2"));
+// console.log(goFish(players[0], "2"));
 // if

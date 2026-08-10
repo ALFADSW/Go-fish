@@ -3,12 +3,19 @@ let players = [];
 let deck = [];
 let books = [];
 let playerNum = 0;
+let deckDisplay;
 //Function to receive data from the HTML
-function receiveData() {
+function receiveDataPlayerNum() {
   playerNum = document.getElementById("playerCount").value;
   console.log(playerNum);
   document.getElementById("choosePlayers").style.display = "none";
-  startGame(playerNum);
+  game(playerNum);
+}
+function deckDisplayUpdate() {
+  console.log(deck.length);
+  // console.log(deckDisplay.innerHTML);
+  deckDisplay = document.getElementById("deck");
+  deckDisplay.innerHTML = deck.length;
 }
 //Starting the new game
 function startGame(numPlayers) {
@@ -17,7 +24,7 @@ function startGame(numPlayers) {
   for (let i = 0; i < numPlayers; i++) {
     players.push({ name: players.length, stand: false, books: 0, cards: [] });
     document.getElementById("mainBoard").innerHTML +=
-      `<div class="player" id="player${i}">Player ${i + 1}</div>`;
+      `<div class="player" id="player${i + 1}">Player ${i + 1}</div>`;
   }
   // Updating the deck
   deck = [
@@ -84,6 +91,7 @@ function startGame(numPlayers) {
     }
     player.cards.sort();
   });
+  document.getElementById("mainBoard").style.display = "block";
   console.log(players);
 }
 
@@ -96,6 +104,7 @@ function drawCard(player) {
   } else {
     return false;
   }
+  deckDisplayUpdate();
 }
 // go fish
 function goFish(player, book) {
@@ -113,12 +122,34 @@ function fishing(player, book) {
 
 function game(playerNum) {
   startGame(playerNum);
-  let allocateFirstPlayer = Math.floor((players.length - 1) * Math.random);
+  let currentPlayer = Math.floor((players.length - 1) * Math.random());
+  console.log(currentPlayer);
+  console.log(players[currentPlayer]);
   while (books != 0) {
-    if (players[allocateFirstPlayer].cards && deck) {
+    if (players[currentPlayer].cards && deck) {
+      console.log("true");
+      document.getElementById(`player${currentPlayer + 1}`).innerHTML +=
+        `<select id="selectPLayer">Select Player${players
+          .map((player) => {
+            return `<option value="${player.name}">${player.name}</option>`;
+          })
+          .join(
+            "",
+          )}</select><select id="selectBook">Select Book${books.map((book) => `<option value="${book}">${book}</option>`).join("")}</select><input
+        type="submit"
+        value="Pick"
+        id="pickButton"/>`;
+      break;
+      // await console.log(getDataAboutTheTurn());
+      // fishing(players[currentPlayer], selectedPlayer, selectedBook);
     }
   }
 }
+async function getDataAboutTheTurn() {
+  selectedPlayer = document.getElementById("selectPlayer").value;
+  selectedBook = document.getElementById("selectBook").value;
+}
 
+async function fishing(player, selectedPlayer, selectedBook) {}
 // console.log(goFish(players[0], "2"));
 // if

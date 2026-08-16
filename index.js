@@ -135,7 +135,7 @@ function game(playerNum) {
           })
           .join(
             "",
-          )}</select><select id="selectBook">Select Book${books.map((book) => `<option value="${book}">${book}</option>`).join("")}</select><input
+          )}</select><select id="selectBook">Select Book${books.map((book) => `<option value="${book}">${book}</option>`).join("")}</select>${players[currentPlayer].cards}<input
         type="submit"
         value="Pick"
         id="pickButton"/>`;

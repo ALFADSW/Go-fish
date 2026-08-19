@@ -125,7 +125,7 @@ function goFish(fisher, book) {
 }
 
 function displayCurrentPlayersData(currentPlayer) {
-  if (players[currentPlayer].cards && deck) {
+  if (players[currentPlayer].cards) {
     document.getElementById(`player${currentPlayer + 1}`).innerHTML +=
       `<select id="selectPlayer">Select Player${players
         .map((player) => {
@@ -159,12 +159,20 @@ function turnMove() {
     )
   ) {
     displayCurrentPlayersData(currentPlayerNumber);
+  } else if (goFish(players[currentPlayerNumber], selectedBook)) {
+    displayCurrentPlayersData(currentPlayerNumber);
   } else {
-    if (goFish(players[currentPlayerNumber], selectedBook)) {
-      displayCurrentPlayersData(currentPlayerNumber);
-    } else {
+    let foundNextPlayer = false;
+    while (!foundNextPlayer) {
       currentPlayerNumber = (currentPlayerNumber + 1) % players.length;
-      displayCurrentPlayersData(currentPlayerNumber);
+      if (
+        checkPlayerCards(players[currentPlayerNumber]) &&
+        players[currentPlayerNumber].stand == false
+      ) {
+        foundNextPlayer = true;
+        displayCurrentPlayersData(currentPlayerNumber);
+        break;
+      }
     }
   }
 }
@@ -181,10 +189,23 @@ function fishing(fisher, selectedPlayer, Book) {
       fisher.cards.push(card);
       fisher.cards.sort();
       console.log(fisher, selectedPlayer);
-      index--;
+      index = 0;
       successfullFishing = true;
-      // You can add logic here to give the card to the requesting player
     }
   }
   return successfullFishing;
+}
+
+function checkPlayerCards(player) {
+  if (player.cards.length == 0 && deck.length != 0) {
+    console.log("Player has no cards, drawing 5 new cards.");
+    for (let i = 0; i < 5; i++) {
+      drawCard(player);
+    }
+  } else if (player.cards.length == 0 && deck.length == 0) {
+    console.log("Player has no cards and the deck is empty, standing.");
+    player.stand = true;
+    return false;
+  }
+  return true;
 }

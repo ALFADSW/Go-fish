@@ -37,58 +37,58 @@ function prepatingGame(numPlayers) {
   }
   // Updating the deck
   deck = [
-    "2 C",
-    "2 S",
-    "2 D",
-    "2 H",
-    "3 C",
-    "3 S",
-    "3 D",
-    "3 H",
-    "4 C",
-    "4 S",
-    "4 D",
-    "4 H",
-    "5 C",
-    "5 S",
-    "5 D",
-    "5 H",
-    "6 C",
-    "6 S",
-    "6 D",
-    "6 H",
-    "7 C",
-    "7 S",
-    "7 D",
-    "7 H",
-    "8 C",
-    "8 S",
-    "8 D",
-    "8 H",
-    "9 C",
-    "9 S",
-    "9 D",
-    "9 H",
-    "10 C",
-    "10 S",
-    "10 D",
-    "10 H",
-    "J C",
-    "J S",
-    "J D",
-    "J H",
-    "Q C",
-    "Q S",
-    "Q D",
-    "Q H",
-    "K C",
-    "K S",
-    "K D",
-    "K H",
-    "A C",
-    "A S",
-    "A D",
-    "A H",
+    { book: "2", suit: "C" },
+    { book: "2", suit: "S" },
+    { book: "2", suit: "D" },
+    { book: "2", suit: "H" },
+    { book: "3", suit: "C" },
+    { book: "3", suit: "S" },
+    { book: "3", suit: "D" },
+    { book: "3", suit: "H" },
+    { book: "4", suit: "C" },
+    { book: "4", suit: "S" },
+    { book: "4", suit: "D" },
+    { book: "4", suit: "H" },
+    { book: "5", suit: "C" },
+    { book: "5", suit: "S" },
+    { book: "5", suit: "D" },
+    { book: "5", suit: "H" },
+    { book: "6", suit: "C" },
+    { book: "6", suit: "S" },
+    { book: "6", suit: "D" },
+    { book: "6", suit: "H" },
+    { book: "7", suit: "C" },
+    { book: "7", suit: "S" },
+    { book: "7", suit: "D" },
+    { book: "7", suit: "H" },
+    { book: "8", suit: "C" },
+    { book: "8", suit: "S" },
+    { book: "8", suit: "D" },
+    { book: "8", suit: "H" },
+    { book: "9", suit: "C" },
+    { book: "9", suit: "S" },
+    { book: "9", suit: "D" },
+    { book: "9", suit: "H" },
+    { book: "10", suit: "C" },
+    { book: "10", suit: "S" },
+    { book: "10", suit: "D" },
+    { book: "10", suit: "H" },
+    { book: "J", suit: "C" },
+    { book: "J", suit: "S" },
+    { book: "J", suit: "D" },
+    { book: "J", suit: "H" },
+    { book: "Q", suit: "C" },
+    { book: "Q", suit: "S" },
+    { book: "Q", suit: "D" },
+    { book: "Q", suit: "H" },
+    { book: "K", suit: "C" },
+    { book: "K", suit: "S" },
+    { book: "K", suit: "D" },
+    { book: "K", suit: "H" },
+    { book: "A", suit: "C" },
+    { book: "A", suit: "S" },
+    { book: "A", suit: "D" },
+    { book: "A", suit: "H" },
   ];
   books = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
   //Giving each players cards
@@ -119,8 +119,8 @@ function drawCard(player) {
 function goFish(fisher, book) {
   console.log("Go Fish");
   drawCard(fisher);
-  let currentPlayersCardBook = fisher.cards[fisher.cards.length - 1].split(" ");
-  if (currentPlayersCardBook[0] == book) return true;
+  let currentPlayersCardBook = fisher.cards[fisher.cards.length - 1].book;
+  if (currentPlayersCardBook == book) return true;
   else return false;
 }
 
@@ -135,7 +135,7 @@ function displayCurrentPlayersData(currentPlayer) {
         })
         .join(
           "",
-        )}</select><select id="selectBook">Select Book${books.map((book) => `<option value="${book}">${book}</option>`).join("")}</select>${players[currentPlayer].cards}<input
+        )}</select><select id="selectBook">Select Book${books.map((book) => `<option value="${book}">${book}</option>`).join("")}</select>${players[currentPlayer].cards.map((card) => `<span style="margin: 0 1px">${card.book}${card.suit}</span>`).join("")}<input
         type="submit"
         value="Pick"
         onclick="turnMove()"
@@ -181,8 +181,8 @@ function fishing(fisher, selectedPlayer, Book) {
   let successfullFishing = false;
   for (let index = 0; index < selectedPlayer.cards.length; index++) {
     let card = selectedPlayer.cards[index];
-    console.log(card.split(" ")[0], Book);
-    if (card.split(" ")[0] === Book) {
+    console.log(card.book, Book);
+    if (card.book === Book) {
       console.log(`Found ${Book} in player ${selectedPlayer.name}'s hand.`);
       // Remove the card from the player's hand
       selectedPlayer.cards.splice(index, 1);

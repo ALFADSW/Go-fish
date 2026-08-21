@@ -149,7 +149,7 @@ function goFish(fisher, book) {
 // Displaying the current players data
 function displayCurrentPlayersData(currentPlayer) {
   document.getElementById(`player${currentPlayer + 1}`).innerHTML +=
-    `<select id="selectPlayer">Select Player${players
+    `Select Player<select id="selectPlayer">${players
       .map((player) => {
         if (player.name != players[currentPlayer].name) {
           if (player.stand == false)
@@ -158,7 +158,7 @@ function displayCurrentPlayersData(currentPlayer) {
       })
       .join(
         "",
-      )}</select><select id="selectBook">Select Book${books.map((book) => `<option value="${book}">${book}</option>`).join("")}</select>${players[currentPlayer].cards.map((card) => `<span style="margin: 0 1px">${card.book}${card.suit}</span>`).join("")}<input
+      )}</select>Select Book<select id="selectBook">${books.map((book) => `<option value="${book}">${book}</option>`).join("")}</select>${players[currentPlayer].cards.map((card) => `<span style="margin: 0 1px">${card.book}${card.suit}</span>`).join("")}<input
         type="submit"
         value="Pick"
         onclick="turnMove()"

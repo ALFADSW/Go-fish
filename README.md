@@ -5,4 +5,4 @@ This is a prototype of "Go fish game". It would be super beneficail for me if yo
 How to run the game
 To play the game, first create a separate folder and add all of the downloaded files.
 After that, simply run index.html file(just double click the file).
-That's it -\_-
+That's it -_-

@@ -6,6 +6,13 @@ let playerNum = 0;
 let deckDisplay;
 let currentPlayerNumber;
 
+function sortingCards(a, b) {
+  if (a.book < b.book) {
+    return -1;
+  }
+  return 0;
+}
+
 //Function to receive data from the HTML
 function startGame() {
   playerNum = document.getElementById("playerCount").value;
@@ -98,7 +105,7 @@ function prepatingGame(numPlayers) {
     for (j = 1; j <= numCards; j++) {
       drawCard(player);
     }
-    player.cards.sort();
+    player.cards.sort(sortingCards);
   });
   document.getElementById("mainBoard").style.display = "block";
   console.log(players);
@@ -109,6 +116,7 @@ function drawCard(player) {
   if (deck.length != 0) {
     selectedCardIndex = Math.floor(deck.length * Math.random());
     player.cards.push(deck[selectedCardIndex]);
+    checkForBooks(player);
     deck.splice(selectedCardIndex, 1);
   } else {
     return false;
@@ -120,6 +128,7 @@ function goFish(fisher, book) {
   console.log("Go Fish");
   drawCard(fisher);
   let currentPlayersCardBook = fisher.cards[fisher.cards.length - 1].book;
+  fisher.cards.sort(sortingCards);
   if (currentPlayersCardBook == book) return true;
   else return false;
 }
@@ -179,7 +188,8 @@ function turnMove() {
 
 function fishing(fisher, selectedPlayer, Book) {
   let successfullFishing = false;
-  for (let index = 0; index < selectedPlayer.cards.length; index++) {
+  let index = 0;
+  while (index < selectedPlayer.cards.length) {
     let card = selectedPlayer.cards[index];
     console.log(card.book, Book);
     if (card.book === Book) {
@@ -187,10 +197,13 @@ function fishing(fisher, selectedPlayer, Book) {
       // Remove the card from the player's hand
       selectedPlayer.cards.splice(index, 1);
       fisher.cards.push(card);
-      fisher.cards.sort();
+      fisher.cards.sort(sortingCards);
       console.log(fisher, selectedPlayer);
       index = 0;
       successfullFishing = true;
+      checkForBooks(fisher);
+    } else {
+      index++;
     }
   }
   return successfullFishing;
@@ -202,10 +215,24 @@ function checkPlayerCards(player) {
     for (let i = 0; i < 5; i++) {
       drawCard(player);
     }
+    player.cards.sort(sortingCards);
   } else if (player.cards.length == 0 && deck.length == 0) {
     console.log("Player has no cards and the deck is empty, standing.");
     player.stand = true;
     return false;
   }
   return true;
+}
+
+function checkForBooks(player) {
+  playersCollectionOfCarBooks = new Set(player.cards.map((card) => card.book));
+  for (let i = 0; i < playersCollectionOfCarBooks.size; i++) {
+    let currentBook = Array.from(playersCollectionOfCarBooks)[i];
+    let count = player.cards.filter((card) => card.book === currentBook).length;
+    if (count == 4) {
+      player.books += 1;
+      books = books.filter((book) => book != currentBook);
+      player.cards = player.cards.filter((card) => card.book != currentBook);
+    }
+  }
 }

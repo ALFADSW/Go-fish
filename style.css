@@ -1,26 +1,142 @@
-.UI {
-  background-color: aqua;
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+#mainMenu {
+  display: flex;
+  background-color: #8a2c1a;
   position: absolute;
   backdrop-filter: blur(20px);
   text-align: center;
-  display: none;
   align-items: center;
   place-items: center;
   flex-direction: column;
-  justify-content: center;
   z-index: 100px;
+  padding: 10px;
   margin: 10px;
   height: 50%;
   width: 50%;
   border: 5px solid black;
-  z-index: 100;
+}
+#mainMenu button {
+  margin: 10px;
+  padding: 10px;
+  font-size: 1.2em;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
 }
 .active {
   display: flex;
 }
 body {
-  background-color: green;
+  background-color: #0d541a;
 }
 #mainBoard {
   display: none;
+  width: 100%;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: 20px;
+}
+#deckArea,
+#currentScore {
+  text-align: center;
+}
+#deckArea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #bf861b;
+  font-size: 25px;
+  width: 100px;
+  border: black solid 2px;
+}
+#choosePlayers {
+  display: none;
+  width: 50px;
+  padding: 10px;
+}
+#sectionForPlayers {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 50%;
+  border: black solid 8px;
+
+  background-color: rgba(255, 255, 255, 0.5);
+}
+#rulesSection {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+#selectBook #selectPlayer {
+  position: relative;
+  width: 5%;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+}
+.select-arrow {
+  position: absolute;
+  border: 6px solid transparent;
+  border-color: #fff transparent transparent transparent;
+}
+#currentScore {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.5);
+  height: 50%;
+  width: 100%;
+  justify-content: bottom;
+}
+
+#currentScore div {
+  margin: 15px;
+}
+
+#finalScore {
+  background-color: #91bf1b;
+  width: 50%;
+  flex-direction: column;
+  align-items: center;
+}
+#finalScore h1 {
+  font-family: "Brush Script MT", cursive;
+}
+#otherScoreDetails {
+  background-color: #8ebd3a;
+}
+#startGameButton {
+  margin: 10px;
+  padding: 10px;
+  font-size: 1.2em;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#playerCount {
+  color: white;
+  background-color: #7d0c0c;
+  width: 25vb;
 }

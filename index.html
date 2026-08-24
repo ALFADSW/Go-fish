@@ -8,9 +8,52 @@
   <body>
     <div id="mainMenu" class="UI">
       <h1>GO FISH</h1>
-      <button id="startGame">Start the Game</button>
-      <button id="option">Options</button>
-      <button id="rules">Rules</button>
+      <button id="startGame" onclick="displayingStartMenu()">New Game</button>
+      <!-- <button id="option">Options</button> -->
+      <button id="rules" onclick="rulesDisplay()">Rules</button>
+    </div>
+    <div id="rulesSection" style="display: none">
+      <h2>Rules of Go Fish</h2>
+      <h3>Beginning of the Game</h3>
+      <p>
+        The game begins with each player being dealt a hand of cards. The number
+        of cards dealt to each player depends on the number of players in the
+        game. If there are 2 or 3 players, each player is dealt 7 cards. If
+        there are more than 4 players, then each player gets 5 cards.
+      </p>
+      <h3>Gameplay</h3>
+      <p>
+        For the first turn, random player is chosen to go first. The player
+        who's turn is at the moment is called the fisher. The fisher must ask
+        another player (of his choice) if they have a specific rank of a
+        card(such as 2, 5, Ace, Queen etc.). If the player who is addressed has
+        cards with that rank, he must give cards with that rank to the fisher,
+        and fisher can request another rank (from the same or different player).
+      </p>
+      <p>
+        If, however, the addressed player doesn't has any cards with the
+        specified rank, he calls "Go Fish!" and fisher is forced to draw a card
+        from the deck (if there are cards in it). If fisher draws the card with
+        the rank that was just requested, he continues to do fishing. Otherwise,
+        the turn goes to the next player, if there are cards in his hand or in
+        the deck, otherwise he skips the turn.
+      </p>
+      <p>
+        In case if its fisher's turn, has no cards in his hand, but there are
+        cards in the deck, he draws 5 cards or all cards in deck, if there are
+        lesser then 5 cards in it.
+      </p>
+      <h3>Winning the Game</h3>
+      <p>
+        If the fisher has collected all 4 cards of the same rank, those cards
+        are set aside from the game and fisher scores 1 point
+      </p>
+      <h3>End of the Game</h3>
+      <p>
+        Once all cards were set aside, the game ends and the player with the
+        most points wins. In case of a tie, the game is considered a draw.
+      </p>
+      <button onclick="backtoMenu(this)">Go back to Menu</button>
     </div>
     <div id="choosePlayers">
       <select id="playerCount">
@@ -27,10 +70,14 @@
       />
     </div>
     <div id="mainBoard">
-      Deck:
-      <div id="deck"></div>
+      <div id="deckArea">
+        <span>Deck:</span>
+        <div id="deck"></div>
+      </div>
+      <div id="sectionForPlayers"></div>
+      <div id="currentScore"><span style="margin: 5px">Score:</span></div>
     </div>
-    <div id="currentScore">Score:</div>
+    <div id="finalScore"></div>
     <script src="index.js"></script>
   </body>
 </html>

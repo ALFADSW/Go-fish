@@ -11,15 +11,25 @@ let playerNum = 0;
 let deckDisplay;
 let currentPlayerNumber;
 
+function displayingStartMenu() {
+  document.getElementById("mainMenu").style.display = "none";
+  document.getElementById("choosePlayers").style.display = "block";
+}
+function backtoMenu(element) {
+  element.parentNode.style.display = "none";
+  document.getElementById("rulesSection").style.display = "none";
+  document.getElementById("mainMenu").style.display = "flex";
+}
 //Function to receive data from the HTML
 function startGame() {
+  document.getElementById("choosePlayers").style.display = "block";
+  //Declaring variables
   players = [];
   deck = [];
   books = [];
   playerNum = 0;
   deckDisplay = null;
   currentPlayerNumber = null;
-  //Declaring variables
   playerNum = document.getElementById("playerCount").value;
   console.log(playerNum);
   document.getElementById("choosePlayers").style.display = "none";
@@ -30,6 +40,10 @@ function startGame() {
   displayCurrentPlayersData(currentPlayerNumber);
 }
 
+function rulesDisplay() {
+  document.getElementById("mainMenu").style.display = "none";
+  document.getElementById("rulesSection").style.display = "block";
+}
 //Updating the deck display
 function deckDisplayUpdate() {
   deckDisplay = document.getElementById("deck");
@@ -46,8 +60,8 @@ function prepatingGame(numPlayers) {
       books: 0,
       cards: [],
     });
-    document.getElementById("mainBoard").innerHTML +=
-      `<div class="player" id="player${i + 1}">Player ${i + 1}</div>`;
+    document.getElementById("sectionForPlayers").innerHTML +=
+      `<p class="player" id="player${i + 1}">Player ${i + 1}</p>`;
     document.getElementById("currentScore").innerHTML +=
       `<p>Player ${i + 1}:<div class="playerScore" id="playerScore${i + 1}">0</div></p>`;
   }
@@ -116,7 +130,7 @@ function prepatingGame(numPlayers) {
     }
     player.cards.sort(sortingCards);
   });
-  document.getElementById("mainBoard").style.display = "block";
+  document.getElementById("mainBoard").style.display = "flex";
   console.log(players);
 }
 
@@ -149,7 +163,7 @@ function goFish(fisher, book) {
 // Displaying the current players data
 function displayCurrentPlayersData(currentPlayer) {
   document.getElementById(`player${currentPlayer + 1}`).innerHTML +=
-    `Select Player<select id="selectPlayer">${players
+    `<p>Select Player:<select id="selectPlayer" class="select-arrow">${players
       .map((player) => {
         if (player.name != players[currentPlayer].name) {
           if (player.stand == false)
@@ -158,7 +172,7 @@ function displayCurrentPlayersData(currentPlayer) {
       })
       .join(
         "",
-      )}</select>Select Book<select id="selectBook">${books.map((book) => `<option value="${book}">${book}</option>`).join("")}</select>${players[currentPlayer].cards.map((card) => `<span style="margin: 0 1px">${card.book}${card.suit}</span>`).join("")}<input
+      )}</select></p><p>Select Rank:<select id="selectBook" class="select-arrow">${books.map((book) => `<option value="${book}">${book}</option>`).join("")}</select></p>${players[currentPlayer].cards.map((card) => `<span style="margin: 0 1px">${card.book}${card.suit}</span>`).join("")}<input
         type="submit"
         value="Pick"
         onclick="turnMove()"
@@ -232,6 +246,7 @@ function fishing(fisher, selectedPlayer, Book) {
       console.log(`Found ${Book} in player ${selectedPlayer.name}'s hand.`);
       // Remove the card from the player's hand
       selectedPlayer.cards.splice(index, 1);
+      checkPlayerCards(selectedPlayer);
       fisher.cards.push(card);
       fisher.cards.sort(sortingCards);
       console.log(fisher, selectedPlayer);
@@ -277,10 +292,15 @@ function checkForBooks(player) {
       checkPlayerCards(player);
     }
     if (books.length == 0) {
+      let finalScoreBoard = document.getElementById("finalScore");
+      document.getElementById("mainBoard").style.display = "none";
       players.sort((a, b) => b.books - a.books);
-      document.getElementById("mainBoard").innerHTML =
-        `<h1>Game Over</h1><p>Player ${players[0].name} wins with ${players[0].books} books!</p><p>More details:</p>${players.map((player) => `<p>Player ${player.name}: ${player.books} books</p>`).join("")}`;
-      document.getElementById("currentScore").style.display = "none";
+      if (players[0].books == players[1].books) {
+        finalScoreBoard.innerHTML = `<h1>Game Over</h1><p>It's a tie!</p>`;
+      } else {
+        finalScoreBoard.innerHTML = `<h1>Game Over</h1><p>Player ${players[0].name} wins with ${players[0].books} books!</p>`;
+      }
+      finalScoreBoard.innerHTML += `<div id="otherScoreDetails">More details:</div>${players.map((player) => `<p>Player ${player.name}: ${player.books} books</p>`).join("")}`;
     }
   }
 }

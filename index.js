@@ -1,15 +1,37 @@
-function sortingCards(a, b) {
-  if (a.book < b.book) {
-    return -1;
-  }
-  return 0;
+function sortingCards(property, direction) {
+  return (a, b) => {
+    let result;
+    if (property == "book") {
+      result = rankOrder[a.book] - rankOrder[b.book];
+    } else {
+      result = a[property].localeCompare(b[property]);
+    }
+    return direction == "desc" ? -result : result;
+  };
 }
+
 let players = [];
 let deck = [];
 let books = [];
 let playerNum = 0;
 let deckDisplay;
 let currentPlayerNumber;
+
+const rankOrder = {
+  2: 2,
+  3: 3,
+  4: 4,
+  5: 5,
+  6: 6,
+  7: 7,
+  8: 8,
+  9: 9,
+  10: 10,
+  J: 11,
+  Q: 12,
+  K: 13,
+  A: 14,
+};
 
 function displayingStartMenu() {
   document.getElementById("mainMenu").style.display = "none";
@@ -31,12 +53,9 @@ function startGame() {
   deckDisplay = null;
   currentPlayerNumber = null;
   playerNum = document.getElementById("playerCount").value;
-  console.log(playerNum);
   document.getElementById("choosePlayers").style.display = "none";
   prepatingGame(playerNum);
   currentPlayerNumber = Math.floor(players.length * Math.random());
-  console.log(currentPlayerNumber);
-  console.log(players[currentPlayerNumber]);
   displayCurrentPlayersData(currentPlayerNumber);
 }
 
@@ -59,6 +78,8 @@ function prepatingGame(numPlayers) {
       stand: false,
       books: 0,
       cards: [],
+      cardsOrder: "asc",
+      property: "book",
     });
     document.getElementById("sectionForPlayers").innerHTML +=
       `<p class="player" id="player${i + 1}">Player ${i + 1}</p>`;
@@ -128,12 +149,20 @@ function prepatingGame(numPlayers) {
     for (j = 1; j <= numCards; j++) {
       drawCard(player);
     }
-    player.cards.sort(sortingCards);
+    player.cards.sort(sortingCards("book", "asc"));
   });
   document.getElementById("mainBoard").style.display = "flex";
   console.log(players);
 }
 
+//Sorting Hand
+function sortingHand(player) {
+  let property = document.getElementById("property").value;
+  let order = document.getElementById("order").value;
+  player.cards.sort(sortingCards(property, order));
+  document.getElementById("Cards").innerHTML ==
+    `${players[currentPlayer].cards.map((card) => `<span style="margin: 0 1px">${card.book}${card.suit}</span>`).join("")}`;
+}
 // Drawing card
 function drawCard(player) {
   if (deck.length != 0) {
@@ -148,31 +177,63 @@ function drawCard(player) {
   }
 }
 // go fish
-function goFish(fisher, book) {
+async function goFish(fisher, book) {
   console.log("Go Fish");
   if (drawCard(fisher)) {
     let currentPlayersCardBook = fisher.cards[fisher.cards.length - 1].book;
-    console.log(currentPlayersCardBook, book);
-    fisher.cards.sort(sortingCards);
+    let addedCard = fisher.cards.slice(-1);
+    fisher.cards.sort(sortingCards(fisher.property, fisher.cardsOrder));
     console.log(fisher.cards);
-    if (currentPlayersCardBook == book) return true;
-    else return false;
+    if (currentPlayersCardBook == book) {
+      document.getElementById(
+        `player${players.indexOf(fisher) + 1}`,
+      ).innerHTML +=
+        `Lucky fishing, added cards: ${addedCard.book}${addedCard.suit}`;
+      await new Promise((resolve) => setTimeout(resolve, 3000));
+      document.getElementById(`player${players.indexOf(fisher) + 1}`)
+        .innerHTML == `Player ${players.indexOf(fisher) + 1}`;
+      return true;
+    } else return false;
   }
+} //Order of cards
+function orderOfCards(order, playerIndex) {
+  document.getElementById(`player${currentPlayerNumber + 1}`).innerHTML =
+    `Player ${currentPlayerNumber + 1}`;
+  let player = players[playerIndex];
+  player.cards.sort(sortingCards(player.property, order));
+  player.cardsOrder = player.cardsOrder === "asc" ? "desc" : "asc";
+  displayCurrentPlayersData(playerIndex);
+}
+
+//Sorting the property of cards
+function propertyOfCards(property, playerIndex) {
+  document.getElementById(`player${currentPlayerNumber + 1}`).innerHTML =
+    `Player ${currentPlayerNumber + 1}`;
+  let player = players[playerIndex];
+  player.property = property;
+  player.cards.sort(sortingCards(property, player.cardsOrder));
+  player.property = player.property === "book" ? "suit" : "book";
+  displayCurrentPlayersData(playerIndex);
 }
 
 // Displaying the current players data
 function displayCurrentPlayersData(currentPlayer) {
-  document.getElementById(`player${currentPlayer + 1}`).innerHTML +=
-    `<p>Select Player:<select id="selectPlayer" class="select-arrow">${players
-      .map((player) => {
-        if (player.name != players[currentPlayer].name) {
-          if (player.stand == false)
-            return ` <option value="${player.name}">${player.name}</option>`;
-        }
-      })
-      .join(
-        "",
-      )}</select></p><p>Select Rank:<select id="selectBook" class="select-arrow">${books.map((book) => `<option value="${book}">${book}</option>`).join("")}</select></p>${players[currentPlayer].cards.map((card) => `<span style="margin: 0 1px">${card.book}${card.suit}</span>`).join("")}<input
+  document.getElementById(`player${currentPlayer + 1}`).innerHTML += `${
+    players[currentPlayer].cardsOrder === "desc"
+      ? `<div id="order" onclick="orderOfCards('asc', ${currentPlayer})">↓</div>`
+      : `<div id="order" value="desc" onclick="orderOfCards('desc', ${currentPlayer})">↑</div>`
+  } ${players[currentPlayer].property === "book" ? `<div id="property" onclick="propertyOfCards('book', ${currentPlayer})">Book</div>` : `<div id="property" onclick="propertyOfCards('suit', ${currentPlayer})">Suit</div>`}<p>Select Player:<select id="selectPlayer" class="select-arrow">${players
+    .map((player) => {
+      if (player.name != players[currentPlayer].name) {
+        if (player.stand == false)
+          return ` <option value="${player.name}">${player.name}</option>`;
+      }
+    })
+    .join(
+      "",
+    )}</select></p><p>Select Rank:<select id="selectBook" class="select-arrow">${books.map((book) => `<option value="${book}">${book}</option>`).join("")}</select></p><div id='cards'>${players[currentPlayer].cards.map((card) => `<span style="margin: 0 1px">${card.book}${card.suit}</span>`).join("")}</div>
+      
+      <input
         type="submit"
         value="Pick"
         onclick="turnMove()"
@@ -180,19 +241,17 @@ function displayCurrentPlayersData(currentPlayer) {
 }
 
 // Function to handle the turn move
-function turnMove() {
+async function turnMove() {
   let selectedPlayer = document.getElementById("selectPlayer").value;
   let selectedBook = document.getElementById("selectBook").value;
   selectedPlayerIndex = players.findIndex(
     (player) => player.name == selectedPlayer,
   );
-  console.log(
-    `Player ${currentPlayerNumber + 1} is fishing for ${selectedBook} from Player ${selectedPlayerIndex + 1}`,
-  );
+
   document.getElementById(`player${currentPlayerNumber + 1}`).innerHTML =
     `Player ${currentPlayerNumber + 1}`;
   if (
-    fishing(
+    await fishing(
       players[currentPlayerNumber],
       players[selectedPlayerIndex],
       selectedBook,
@@ -209,7 +268,6 @@ function turnMove() {
       if (goFish(players[currentPlayerNumber], selectedBook) == true) {
         displayCurrentPlayersData(currentPlayerNumber);
       } else {
-        console.log("Next Player");
         currentPlayerNumber = selectNextPlayer(
           (currentPlayerNumber + 1) % players.length,
         );
@@ -236,19 +294,19 @@ function selectNextPlayer(playerIndex) {
 }
 
 // Function to handle fishing
-function fishing(fisher, selectedPlayer, Book) {
+async function fishing(fisher, selectedPlayer, Book) {
   let successfullFishing = false;
+  fisherNum = players.indexOf(fisher) + 1;
   let index = 0;
+  let count = 0;
   while (index < selectedPlayer.cards.length) {
     let card = selectedPlayer.cards[index];
-    console.log(card.book, Book);
     if (card.book === Book) {
-      console.log(`Found ${Book} in player ${selectedPlayer.name}'s hand.`);
       // Remove the card from the player's hand
       selectedPlayer.cards.splice(index, 1);
-      checkPlayerCards(selectedPlayer);
+      adjustingStandAttribute(selectedPlayer);
       fisher.cards.push(card);
-      fisher.cards.sort(sortingCards);
+      count++;
       console.log(fisher, selectedPlayer);
       index = 0;
       successfullFishing = true;
@@ -256,6 +314,14 @@ function fishing(fisher, selectedPlayer, Book) {
     } else {
       index++;
     }
+  }
+  if (successfullFishing) {
+    document.getElementById(`player${fisherNum}`).innerHTML +=
+      `Succesfull fishing. Added cards: ${fisher.cards.slice(-count).map((card) => `${card.book} ${card.suit}`)}`;
+    await new Promise((resolve) => setTimeout(resolve, 3000));
+    document.getElementById(`player${fisherNum}`).innerHTML =
+      `Player ${fisherNum}`;
+    fisher.cards.sort(sortingCards(fisher.property, fisher.cardsOrder));
   }
   return successfullFishing;
 }
@@ -267,13 +333,19 @@ function checkPlayerCards(player) {
     for (let i = 0; i < 5; i++) {
       drawCard(player);
     }
-    player.cards.sort(sortingCards);
+    player.cards.sort(sortingCards(player.property, player.cardsOrder));
   } else if (player.cards.length == 0 && deck.length == 0) {
-    console.log("Player has no cards and the deck is empty, standing.");
-    player.stand = true;
+    adjustingStandAttribute(player);
     return false;
   }
   return true;
+}
+
+function adjustingStandAttribute(player) {
+  if (player.cards.length == 0 && deck.length == 0) {
+    console.log("Player has no cards and the deck is empty, standing.");
+    player.stand = true;
+  }
 }
 
 // Function to check for books in the player's hand

@@ -1,13 +1,17 @@
 body {
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+  margin: 0;
   font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
 }
 #mainMenu {
   display: flex;
   background-color: #8a2c1a;
   position: absolute;
+  justify-content: center;
   backdrop-filter: blur(20px);
   text-align: center;
   align-items: center;
@@ -19,6 +23,7 @@ body {
   height: 50%;
   width: 50%;
   border: 5px solid black;
+  box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.3);
 }
 #mainMenu button {
   margin: 10px;
@@ -45,6 +50,7 @@ body {
   justify-content: space-between;
   box-sizing: border-box;
   padding: 20px;
+  font-family: "Fruktur", system-ui;
 }
 #deckArea,
 #currentScore {
@@ -66,12 +72,13 @@ body {
 }
 #sectionForPlayers {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
+  padding: 16px;
   width: 50%;
-  border: black solid 8px;
-
+  border: black solid 4px;
+  box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.3);
   background-color: rgba(255, 255, 255, 0.5);
 }
 #rulesSection {
@@ -139,4 +146,7 @@ body {
   color: white;
   background-color: #7d0c0c;
   width: 25vb;
+}
+.player {
+  margin: 15px;
 }

@@ -9,6 +9,10 @@
       href="https://fonts.googleapis.com/css2?family=Fruktur:ital@0;1&display=swap"
       rel="stylesheet"
     />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fruktur:ital@0;1&family=Henny+Penny&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -59,7 +63,9 @@
         Once all cards were set aside, the game ends and the player with the
         most points wins. In case of a tie, the game is considered a draw.
       </p>
-      <button onclick="backtoMenu(this)">Go back to Menu</button>
+      <button id="backToMenu" onclick="backtoMenu(this)">
+        Go back to Menu
+      </button>
     </div>
     <div id="choosePlayers">
       <select id="playerCount">
@@ -76,14 +82,20 @@
       />
     </div>
     <div id="mainBoard">
-      <div id="deckArea">
-        <span>Deck:</span>
-        <div id="deck"></div>
+      <div id="sectionForPlayers">
+        <div id="deckArea">
+          <span>Deck:</span>
+          <div id="deck"></div>
+        </div>
       </div>
-      <div id="sectionForPlayers"></div>
       <div id="currentScore"><span style="margin: 5px">Score:</span></div>
     </div>
-    <div id="finalScore"></div>
+    <div id="gameOver" style="display: none">
+      <div id="finalScore"></div>
+      <button id="backToMenu" onclick="backtoMenu(this)">
+        Go back to Menu
+      </button>
+    </div>
     <script src="index.js"></script>
   </body>
 </html>

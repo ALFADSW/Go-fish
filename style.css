@@ -7,6 +7,9 @@ body {
   margin: 0;
   font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
 }
+h1 {
+  font-family: "Fruktur", system-ui;
+}
 #mainMenu {
   display: flex;
   background-color: #8a2c1a;
@@ -24,6 +27,7 @@ body {
   width: 50%;
   border: 5px solid black;
   box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.3);
+  font-size: 4vh;
 }
 #mainMenu button {
   margin: 10px;
@@ -35,16 +39,27 @@ body {
   border-radius: 5px;
   cursor: pointer;
 }
+#mainMenu button:hover {
+  background-color: #45a049;
+}
 .active {
   display: flex;
 }
 body {
   background-color: #0d541a;
 }
+#backToMenu {
+  background-color: #ab3230;
+  border: none;
+  color: white;
+}
+#backToMenu:hover {
+  background-color: #ff0000;
+}
 #mainBoard {
   display: none;
-  width: 100%;
-  min-height: 100vh;
+  width: 100vh;
+  height: 100vh;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
@@ -57,7 +72,8 @@ body {
   text-align: center;
 }
 #deckArea {
-  display: flex;
+  position: absolute;
+  justify-content: center;
   flex-direction: column;
   align-items: center;
   background-color: #bf861b;
@@ -71,15 +87,15 @@ body {
   padding: 10px;
 }
 #sectionForPlayers {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  width: 50%;
-  border: black solid 4px;
-  box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.3);
-  background-color: rgba(255, 255, 255, 0.5);
+  background-color: #541e15;
+  margin: 0;
+  top: 75px;
+  height: 70vh;
+  width: 70vh;
+  border-radius: 50%;
+  border: 2px solid #2e0a05;
+  position: relative;
+  box-shadow: 0 0 10px 5px #2e0a05;
 }
 #rulesSection {
   position: absolute;
@@ -110,7 +126,7 @@ body {
   align-items: center;
   justify-content: center;
   background-color: rgba(255, 255, 255, 0.5);
-  height: 50%;
+  height: 10vh;
   width: 100%;
   justify-content: bottom;
 }
@@ -148,5 +164,18 @@ body {
   width: 25vb;
 }
 .player {
+  background-color: #783a2e;
+  color: white;
   margin: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1vh;
+  height: 15vh;
+  width: 15vh;
+  position: absolute;
+  left: var(--player-left);
+  top: var(--player-top);
+  /* background-color: var(--player-color); */
 }

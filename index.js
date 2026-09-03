@@ -16,7 +16,9 @@ let books = [];
 let playerNum = 0;
 let deckDisplay;
 let currentPlayerNumber;
-
+const mainBoard = document.getElementById("mainBoard");
+const sectionForPlayers = document.getElementById("sectionForPlayers");
+let playersBlocks;
 const rankOrder = {
   2: 2,
   3: 3,
@@ -32,6 +34,7 @@ const rankOrder = {
   K: 13,
   A: 14,
 };
+let gameBegan = false;
 
 function displayingStartMenu() {
   document.getElementById("mainMenu").style.display = "none";
@@ -39,11 +42,12 @@ function displayingStartMenu() {
 }
 function backtoMenu(element) {
   element.parentNode.style.display = "none";
-  document.getElementById("rulesSection").style.display = "none";
+  // document.getElementById("rulesSection").style.display = "none";
   document.getElementById("mainMenu").style.display = "flex";
 }
 //Function to receive data from the HTML
 function startGame() {
+  gameBegan = true;
   document.getElementById("choosePlayers").style.display = "block";
   //Declaring variables
   players = [];
@@ -55,6 +59,8 @@ function startGame() {
   playerNum = document.getElementById("playerCount").value;
   document.getElementById("choosePlayers").style.display = "none";
   prepatingGame(playerNum);
+  arrangePlayers();
+  window.addEventListener("resize", arrangePlayers);
   currentPlayerNumber = Math.floor(players.length * Math.random());
   displayCurrentPlayersData(currentPlayerNumber);
 }
@@ -67,6 +73,33 @@ function rulesDisplay() {
 function deckDisplayUpdate() {
   deckDisplay = document.getElementById("deck");
   deckDisplay.innerHTML = deck.length;
+}
+function arrangePlayers() {
+  if (gameBegan == true) {
+    console.log(sectionForPlayers.clientWidth, sectionForPlayers.clientHeight);
+    const radius =
+      Math.min(sectionForPlayers.clientWidth, sectionForPlayers.clientHeight) /
+      2;
+    const angle = (Math.PI * 2) / players.length;
+    console.log(`Radius: ${radius}, Angle: ${angle}`);
+    playersBlocks.forEach((playerBlock, index) => {
+      const x = radius + radius * Math.sin(angle * (players.length - index));
+      const y = radius + radius * Math.cos(angle * (players.length - index));
+      const halfWidth = playerBlock.offsetWidth / 2;
+      const halfHeight = playerBlock.offsetHeight / 2;
+      const deckArea = document.getElementById("deckArea");
+      console.log(deckArea);
+      const halfDeckWidth = deckArea.offsetWidth / 2;
+      const halfDeckHeight = deckArea.offsetHeight / 2;
+
+      // The circumference point is the block's center, not its top-left corner.
+      console.log(`Player ${index + 1} position: (${x}, ${y})`);
+      playerBlock.style.left = `${x - halfWidth}px`;
+      playerBlock.style.top = `${y - halfHeight}px`;
+      deckArea.style.left = `${radius - halfDeckWidth}px`;
+      deckArea.style.top = `${radius - halfDeckHeight}px`;
+    });
+  }
 }
 //Starting the new game
 function prepatingGame(numPlayers) {
@@ -151,7 +184,9 @@ function prepatingGame(numPlayers) {
     }
     player.cards.sort(sortingCards("book", "asc"));
   });
-  document.getElementById("mainBoard").style.display = "flex";
+  mainBoard.style.display = "flex";
+  playersBlocks = document.querySelectorAll(".player");
+
   console.log(players);
 }
 
@@ -365,7 +400,8 @@ function checkForBooks(player) {
     }
     if (books.length == 0) {
       let finalScoreBoard = document.getElementById("finalScore");
-      document.getElementById("mainBoard").style.display = "none";
+      mainBoard.style.display = "none";
+      finalScoreBoard.parentNode.style.display = "block";
       players.sort((a, b) => b.books - a.books);
       if (players[0].books == players[1].books) {
         finalScoreBoard.innerHTML = `<h1>Game Over</h1><p>It's a tie!</p>`;

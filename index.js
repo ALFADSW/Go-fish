@@ -39,26 +39,48 @@ let gameBegan = false;
 function displayingStartMenu() {
   document.getElementById("mainMenu").style.display = "none";
   document.getElementById("choosePlayers").style.display = "block";
+  console.log(document.getElementsByClassName("playerName").length);
 }
+//returning to the main menu
 function backtoMenu(element) {
   element.parentNode.style.display = "none";
-  // document.getElementById("rulesSection").style.display = "none";
   document.getElementById("mainMenu").style.display = "flex";
 }
+//manipulating the player count
+//adding player
+function addPlayer() {
+  const playerCountDiv = document.getElementById("playerCount");
+  if (document.getElementsByClassName("playerName").length <= 9) {
+    playerCountDiv.innerHTML += `<div class="inputRow">
+    <input class="playerName" type="text" placeholder="Enter the name" />
+    <button id="removePlayer" onclick="removePlayer()">Remove</button>
+  </div>`;
+  } else {
+    document.getElementById("errorArea").innerHTML =
+      "Maximum number of players reached (10).";
+  }
+}
+//removing player
+function removePlayer() {
+  event.target.closest(".inputRow").remove();
+}
+
 //Function to receive data from the HTML
 function startGame() {
   gameBegan = true;
-  document.getElementById("choosePlayers").style.display = "block";
   //Declaring variables
   players = [];
   deck = [];
   books = [];
-  playerNum = 0;
   deckDisplay = null;
   currentPlayerNumber = null;
-  playerNum = document.getElementById("playerCount").value;
-  document.getElementById("choosePlayers").style.display = "none";
+  playerNum = document.getElementsByClassName("playerName").length;
   prepatingGame(playerNum);
+  document.getElementById("choosePlayers").style.display = "none";
+  document.querySelectorAll(".playerName").forEach((input, index) => {
+    console.log(input.value);
+    players[index].name = input.value || `Player ${index + 1}`;
+  });
   arrangePlayers();
   window.addEventListener("resize", arrangePlayers);
   currentPlayerNumber = Math.floor(players.length * Math.random());
@@ -107,7 +129,8 @@ function prepatingGame(numPlayers) {
   players = [];
   for (let i = 0; i < numPlayers; i++) {
     players.push({
-      name: players.length + 1,
+      name:
+        document.querySelectorAll(".playerName")[i].value || `Player ${i + 1}`,
       stand: false,
       books: 0,
       cards: [],
@@ -115,9 +138,9 @@ function prepatingGame(numPlayers) {
       property: "book",
     });
     document.getElementById("sectionForPlayers").innerHTML +=
-      `<p class="player" id="player${i + 1}">Player ${i + 1}</p>`;
+      `<p class="player" id="player${i + 1}">${players[i].name}</p>`;
     document.getElementById("currentScore").innerHTML +=
-      `<p>Player ${i + 1}:<div class="playerScore" id="playerScore${i + 1}">0</div></p>`;
+      `<p>${players[i].name}:<div class="playerScore" id="playerScore${i + 1}">0</div></p>`;
   }
   // Updating the deck
   deck = [
@@ -226,14 +249,14 @@ async function goFish(fisher, book) {
         `Lucky fishing, added cards: ${addedCard.book}${addedCard.suit}`;
       await new Promise((resolve) => setTimeout(resolve, 3000));
       document.getElementById(`player${players.indexOf(fisher) + 1}`)
-        .innerHTML == `Player ${players.indexOf(fisher) + 1}`;
+        .innerHTML == `${fisher.name}`;
       return true;
     } else return false;
   }
 } //Order of cards
 function orderOfCards(order, playerIndex) {
   document.getElementById(`player${currentPlayerNumber + 1}`).innerHTML =
-    `Player ${currentPlayerNumber + 1}`;
+    `$${players[playerIndex].name}`;
   let player = players[playerIndex];
   player.cards.sort(sortingCards(player.property, order));
   player.cardsOrder = player.cardsOrder === "asc" ? "desc" : "asc";
@@ -243,7 +266,7 @@ function orderOfCards(order, playerIndex) {
 //Sorting the property of cards
 function propertyOfCards(property, playerIndex) {
   document.getElementById(`player${currentPlayerNumber + 1}`).innerHTML =
-    `Player ${currentPlayerNumber + 1}`;
+    `$${players[playerIndex].name}`;
   let player = players[playerIndex];
   player.property = property;
   player.cards.sort(sortingCards(property, player.cardsOrder));
@@ -284,7 +307,7 @@ async function turnMove() {
   );
 
   document.getElementById(`player${currentPlayerNumber + 1}`).innerHTML =
-    `Player ${currentPlayerNumber + 1}`;
+    `${players[currentPlayerNumber].name}`;
   if (
     await fishing(
       players[currentPlayerNumber],
@@ -299,7 +322,7 @@ async function turnMove() {
       "Go Fish";
     setTimeout(() => {
       document.getElementById(`player${selectedPlayerIndex + 1}`).innerHTML =
-        `Player ${selectedPlayerIndex + 1}`;
+        `${players[selectedPlayerIndex].name}`;
       if (goFish(players[currentPlayerNumber], selectedBook) == true) {
         displayCurrentPlayersData(currentPlayerNumber);
       } else {
@@ -355,7 +378,7 @@ async function fishing(fisher, selectedPlayer, Book) {
       `Succesfull fishing. Added cards: ${fisher.cards.slice(-count).map((card) => `${card.book} ${card.suit}`)}`;
     await new Promise((resolve) => setTimeout(resolve, 3000));
     document.getElementById(`player${fisherNum}`).innerHTML =
-      `Player ${fisherNum}`;
+      `${players[fisherNum - 1].name}`;
     fisher.cards.sort(sortingCards(fisher.property, fisher.cardsOrder));
   }
   return successfullFishing;

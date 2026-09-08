@@ -1,4 +1,6 @@
+/* general styles for the game  */
 body {
+  background-image: linear-gradient(to bottom, #2e6935, #697a37);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -10,9 +12,15 @@ body {
 h1 {
   font-family: "Fruktur", system-ui;
 }
+/* main menu stuff  */
 #mainMenu {
   display: flex;
   background-color: #8a2c1a;
+  background-image: radial-gradient(
+    circle,
+    rgba(138, 44, 26, 1) 0%,
+    rgba(156, 81, 23, 1) 100%
+  );
   position: absolute;
   justify-content: center;
   backdrop-filter: blur(20px);
@@ -25,9 +33,10 @@ h1 {
   margin: 10px;
   height: 50%;
   width: 50%;
-  border: 5px solid black;
+  border: 2px solid black;
   box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.3);
   font-size: 4vh;
+  border-radius: 10px;
 }
 #mainMenu button {
   margin: 10px;
@@ -40,13 +49,10 @@ h1 {
   cursor: pointer;
 }
 #mainMenu button:hover {
-  background-color: #45a049;
+  background-color: #4bba38;
 }
 .active {
   display: flex;
-}
-body {
-  background-color: #0d541a;
 }
 #backToMenu {
   background-color: #ab3230;
@@ -55,6 +61,88 @@ body {
 }
 #backToMenu:hover {
   background-color: #ff0000;
+}
+/* section for adding players */
+#choosePlayers {
+  display: none;
+  width: min(90vw, 500px);
+  box-sizing: border-box;
+  padding: 10px;
+  position: absolute;
+  /* top: 50%; */
+  left: 50%;
+  transform: translateX(-50%);
+}
+#playerCount {
+  color: white;
+  background-color: #10571f;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 5px;
+}
+#addPlayer {
+  display: inline-block;
+  background-color: #333cb5;
+  color: white;
+  border: none;
+  font-size: 1.2em;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin: 10px;
+}
+#addPlayer:hover {
+  background-color: #336eb5;
+  color: #dfe31b;
+}
+.inputRow {
+  padding: 5px;
+  margin: 10px;
+  width: calc(100% - 20px);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+}
+.playerName {
+  padding: 5px;
+  margin: 5px;
+  width: auto;
+  min-width: 0;
+  flex: 1;
+  background-color: #697a37;
+  color: white;
+  border: 2px solid #10571f;
+}
+.playerName::placeholder {
+  color: #f5ec5f;
+}
+#removePlayer {
+  flex: 0 0 auto;
+  padding: 5px;
+  background-color: #ab3230;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+#startGameButton {
+  margin: 10px;
+  padding: 10px;
+  font-size: 1.2em;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+#startGameButton:hover {
+  background-color: #4bba38;
 }
 #mainBoard {
   display: none;
@@ -81,11 +169,7 @@ body {
   width: 100px;
   border: black solid 2px;
 }
-#choosePlayers {
-  display: none;
-  width: 50px;
-  padding: 10px;
-}
+
 #sectionForPlayers {
   background-color: #541e15;
   margin: 0;
@@ -147,22 +231,7 @@ body {
 #otherScoreDetails {
   background-color: #8ebd3a;
 }
-#startGameButton {
-  margin: 10px;
-  padding: 10px;
-  font-size: 1.2em;
-  background-color: #4caf50;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-}
 
-#playerCount {
-  color: white;
-  background-color: #7d0c0c;
-  width: 25vb;
-}
 .player {
   background-color: #783a2e;
   color: white;

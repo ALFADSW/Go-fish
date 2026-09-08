@@ -68,12 +68,19 @@
       </button>
     </div>
     <div id="choosePlayers">
-      <select id="playerCount">
-        <option value="2">2 Players</option>
-        <option value="3">3 Players</option>
-        <option value="4">4 Players</option>
-        <option value="5">5 Players</option>
-      </select>
+      <div id="playerCount">
+        <div class="inputRow">
+          <input class="playerName" type="text" placeholder="Enter the name" />
+          <button id="removePlayer" onclick="removePlayer()">Remove</button>
+        </div>
+        <div class="inputRow">
+          <input class="playerName" type="text" placeholder="Enter the name" />
+          <button id="removePlayer" onclick="removePlayer()">Remove</button>
+        </div>
+      </div>
+      <div id="errorArea"></div>
+
+      <button id="addPlayer" onclick="addPlayer()">+</button>
       <input
         type="submit"
         value="Start Game"

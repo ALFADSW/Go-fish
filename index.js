@@ -239,7 +239,10 @@ async function goFish(fisher, book) {
   console.log("Go Fish");
   if (drawCard(fisher)) {
     let currentPlayersCardBook = fisher.cards[fisher.cards.length - 1].book;
-    let addedCard = fisher.cards.slice(-1);
+    let addedCard = fisher.cards.slice(-1)[0];
+    console.log(addedCard);
+    console.log(addedCard.book);
+    console.log(`Added card: ${addedCard.book}${addedCard.suit}`);
     fisher.cards.sort(sortingCards(fisher.property, fisher.cardsOrder));
     console.log(fisher.cards);
     if (currentPlayersCardBook == book) {
@@ -248,8 +251,13 @@ async function goFish(fisher, book) {
       ).innerHTML +=
         `Lucky fishing, added cards: ${addedCard.book}${addedCard.suit}`;
       await new Promise((resolve) => setTimeout(resolve, 3000));
-      document.getElementById(`player${players.indexOf(fisher) + 1}`)
-        .innerHTML == `${fisher.name}`;
+      document.getElementById(
+        `player${players.indexOf(fisher) + 1}`,
+      ).innerHTML = `${fisher.name}`;
+      console.log(
+        document.getElementById(`player${players.indexOf(fisher) + 1}`)
+          .innerHTML,
+      );
       return true;
     } else return false;
   }
@@ -320,10 +328,10 @@ async function turnMove() {
   } else {
     document.getElementById(`player${selectedPlayerIndex + 1}`).innerHTML +=
       "Go Fish";
-    setTimeout(() => {
+    setTimeout(async () => {
       document.getElementById(`player${selectedPlayerIndex + 1}`).innerHTML =
         `${players[selectedPlayerIndex].name}`;
-      if (goFish(players[currentPlayerNumber], selectedBook) == true) {
+      if ((await goFish(players[currentPlayerNumber], selectedBook)) == true) {
         displayCurrentPlayersData(currentPlayerNumber);
       } else {
         currentPlayerNumber = selectNextPlayer(
@@ -417,8 +425,9 @@ function checkForBooks(player) {
       player.books += 1;
       books = books.filter((book) => book != currentBook);
       player.cards = player.cards.filter((card) => card.book != currentBook);
-      document.getElementById(`playerScore${player.name}`).innerHTML =
-        player.books;
+      document.getElementById(
+        `playerScore${players.indexOf(player)}`,
+      ).innerHTML = player.books;
       checkPlayerCards(player);
     }
     if (books.length == 0) {

@@ -444,3 +444,4 @@ function checkForBooks(player) {
     }
   }
 }
+console.log("Check");
